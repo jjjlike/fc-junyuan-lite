@@ -112,10 +112,10 @@ flowchart TD
     D -->|"stop"| I["⑧ 提取 content<br/>生成自然语言回复"]
     I --> J["⑨ 展示给用户"]
 
-    style F fill:#e1f5fe,stroke:#0277bd
-    style G fill:#e1f5fe,stroke:#0277bd
-    style E fill:#fff3e0,stroke:#e65100
-    style I fill:#e8f5e9,stroke:#2e7d32
+    style F fill:#4fc3f7,stroke:#0277bd,color:#0d2137
+    style G fill:#4fc3f7,stroke:#0277bd,color:#0d2137
+    style E fill:#ffb74d,stroke:#e65100,color:#4a2800
+    style I fill:#66bb6a,stroke:#2e7d32,color:#0a2e0a
 ```
 
 这个流程图揭示了 Function Call 最核心的设计：**它是一个循环（Loop），不是一次性的请求-响应。** 模型可能在一次用户输入后触发多轮工具调用，直到它认为信息足够生成最终回复。
@@ -319,9 +319,9 @@ flowchart TD
     CONTENT -->|否| ROLL
     LOOP -->|超出 5 轮| ROLL
 
-    style ROLL fill:#ffcdd2,stroke:#c62828
-    style RETURN fill:#c8e6c9,stroke:#2e7d32
-    style TC fill:#fff3e0,stroke:#e65100
+    style ROLL fill:#e57373,stroke:#c62828,color:#fff
+    style RETURN fill:#66bb6a,stroke:#2e7d32,color:#0a2e0a
+    style TC fill:#ffb74d,stroke:#e65100,color:#4a2800
 ```
 
 **关键代码剖析**（`chat_cli.py` 第 141-269 行）：
@@ -563,9 +563,9 @@ flowchart LR
         L --> M --> N --> O
     end
 
-    style J fill:#e1f5fe,stroke:#0277bd
-    style K fill:#e1f5fe,stroke:#0277bd
-    style O fill:#c8e6c9,stroke:#2e7d32
+    style J fill:#4fc3f7,stroke:#0277bd,color:#0d2137
+    style K fill:#4fc3f7,stroke:#0277bd,color:#0d2137
+    style O fill:#66bb6a,stroke:#2e7d32,color:#0a2e0a
 ```
 
 ### 4.3 FC 往返循环时序图
